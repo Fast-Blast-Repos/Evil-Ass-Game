@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cy6op04jjjupj"
+path="res://.godot/imported/evil ass titlescreenloop.mp3-a828c54a34eac290d92d66ef8af36fae.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/evil ass titlescreenloop.mp3"
+dest_files=["res://.godot/imported/evil ass titlescreenloop.mp3-a828c54a34eac290d92d66ef8af36fae.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

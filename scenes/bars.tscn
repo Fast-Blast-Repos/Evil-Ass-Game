@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b4ohlbwx4fugj"]
+
+[ext_resource type="Script" uid="uid://dit4v2wlcnowe" path="res://scripts/bars.gd" id="1_pfixm"]
+
+[node name="Bars" type="Control" unique_id=1439232485]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pfixm")
+
+[node name="Bars" type="HBoxContainer" parent="." unique_id=572118038]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0

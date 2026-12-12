@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://dujbiys50v1g7"]
+
+[ext_resource type="Script" uid="uid://cs46ut6unlk3v" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+[ext_resource type="PackedScene" uid="uid://b4ohlbwx4fugj" path="res://scenes/bars.tscn" id="2_ekxnf"]
+[ext_resource type="PackedScene" uid="uid://dvd6cqh0urmpy" path="res://scenes/settings.tscn" id="3_bqqt6"]
+[ext_resource type="Texture2D" uid="uid://c4x8r0frrxx66" path="res://assets/visuals/snow.png" id="4_wu84c"]
+[ext_resource type="PackedScene" uid="uid://5r0f2h3rum3t" path="res://scenes/bg.tscn" id="5_8ln24"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8ln24"]
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(1000, 1, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+direction = Vector3(-1, 1, 0)
+spread = 0.0
+initial_velocity_min = 100.0
+initial_velocity_max = 200.0
+gravity = Vector3(0, 0, 0)
+
+[node name="Main Menu" type="Control" unique_id=1719010542]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_l6cm7")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1743266971]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -576.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Bars" parent="HBoxContainer" unique_id=1439232485 instance=ExtResource("2_ekxnf")]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Main" type="MarginContainer" parent="." unique_id=1287246944]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 50
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 50
+
+[node name="Main" type="VBoxContainer" parent="Main" unique_id=93200196]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Title" type="Label" parent="Main/Main" unique_id=834462655]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "Evil Ass Game"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Main/Main" unique_id=393415686]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Play" type="Button" parent="Main/Main/VBoxContainer" unique_id=1722021317]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Play"
+
+[node name="Settings" type="Button" parent="Main/Main/VBoxContainer" unique_id=536312467]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Settings"
+
+[node name="Exit" type="Button" parent="Main/Main/VBoxContainer" unique_id=611738483]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Exit
+"
+
+[node name="Label2" type="Label" parent="Main/Main" unique_id=748950246]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Made by Team HUFAT (-A)"
+horizontal_alignment = 1
+
+[node name="Level Chooser" type="VBoxContainer" parent="Main" unique_id=564285169]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Title" type="Label" parent="Main/Level Chooser" unique_id=1766334703]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "Levels"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Main/Level Chooser" unique_id=1550136477]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="Main/Level Chooser/VBoxContainer" unique_id=526992956]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Main/Level Chooser/VBoxContainer/ScrollContainer" unique_id=1155640632]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="1" type="Button" parent="Main/Level Chooser/VBoxContainer/ScrollContainer/VBoxContainer" unique_id=32608929]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Level 1"
+
+[node name="Back" type="Button" parent="Main/Level Chooser/VBoxContainer" unique_id=787689115]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Back"
+
+[node name="Settings" parent="Main" unique_id=1473251992 instance=ExtResource("3_bqqt6")]
+visible = false
+layout_mode = 2
+
+[node name="Snow" type="GPUParticles2D" parent="." unique_id=528414572]
+z_index = -2
+texture_filter = 1
+position = Vector2(993, -1)
+amount = 5000
+texture = ExtResource("4_wu84c")
+lifetime = 28.47
+preprocess = 8.0
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_8ln24")
+
+[node name="BG" parent="." unique_id=1755329736 instance=ExtResource("5_8ln24")]
+
+[connection signal="pressed" from="Main/Main/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Main/Main/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="Main/Main/VBoxContainer/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="Main/Level Chooser/VBoxContainer/ScrollContainer/VBoxContainer/1" to="." method="_on_1_pressed"]
+[connection signal="pressed" from="Main/Level Chooser/VBoxContainer/Back" to="." method="_on_back_pressed"]

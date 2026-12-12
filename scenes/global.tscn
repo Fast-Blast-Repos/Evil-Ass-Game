@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bghqdd0j8226"]
+
+[ext_resource type="Script" uid="uid://b58803bov2ura" path="res://scripts/global.gd" id="1_qxp0b"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="2_2wtbm"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qxp0b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(128.00003, 128.00003)
+
+[node name="global" type="StaticBody2D" unique_id=1869953234]
+process_mode = 3
+collision_layer = 3
+collision_mask = 3
+physics_material_override = SubResource("PhysicsMaterial_qxp0b")
+script = ExtResource("1_qxp0b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=368364427]
+scale = Vector2(0.15624997, 0.14843747)
+shape = SubResource("RectangleShape2D_riqys")
+debug_color = Color(0.95974773, 0, 0.52259445, 0.41960785)
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1172107559]
+visible = false
+z_index = 1
+scale = Vector2(0.15624997, 0.14843747)
+texture = ExtResource("2_2wtbm")

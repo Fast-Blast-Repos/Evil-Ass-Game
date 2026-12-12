@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://dvd6cqh0urmpy"]
+
+[ext_resource type="Script" uid="uid://bm1nbj0lqdmtn" path="res://scripts/settings.gd" id="1_5p8wc"]
+
+[node name="Settings" type="VBoxContainer" unique_id=1473251992]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5p8wc")
+
+[node name="Title" type="Label" parent="." unique_id=696471115]
+layout_mode = 2
+theme_override_font_sizes/font_size = 70
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1402548567]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer" unique_id=1215757854]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/ScrollContainer" unique_id=2006754807]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="MusicVolume" type="HBoxContainer" parent="VBoxContainer/ScrollContainer/VBoxContainer" unique_id=579829234]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="Label" type="Label" parent="VBoxContainer/ScrollContainer/VBoxContainer/MusicVolume" unique_id=636634329]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Music Volume"
+
+[node name="HSlider" type="HSlider" parent="VBoxContainer/ScrollContainer/VBoxContainer/MusicVolume" unique_id=1008234088]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 1
+max_value = 1.5
+step = 0.001
+
+[node name="Back" type="Button" parent="VBoxContainer" unique_id=1740614751]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Back"
+
+[connection signal="value_changed" from="VBoxContainer/ScrollContainer/VBoxContainer/MusicVolume/HSlider" to="." method="_on_music_value_changed"]
+[connection signal="pressed" from="VBoxContainer/Back" to="." method="_on_back_pressed"]

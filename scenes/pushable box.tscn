@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://m2wv000a7fnn"]
+
+[ext_resource type="Script" uid="uid://cgltfa01g7t6t" path="res://scripts/pushable_box.gd" id="1_5aqd3"]
+[ext_resource type="Texture2D" path="res://icon.svg" id="2_1o5oa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(128, 128)
+
+[node name="Pushable_box" type="CharacterBody2D" unique_id=702234720]
+collision_layer = 2
+platform_wall_layers = 255
+script = ExtResource("1_5aqd3")
+
+[node name="Mouse detector" type="Area2D" parent="." unique_id=722954969]
+position = Vector2(-89, -70)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Mouse detector" unique_id=1200063759]
+position = Vector2(89.5, 70)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1726483260]
+position = Vector2(1, -1)
+texture = ExtResource("2_1o5oa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1215313325]
+position = Vector2(0.5, 0)
+shape = SubResource("RectangleShape2D_bhunq")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_shape_entered" from="." to="." method="_on_mouse_shape_entered"]
+[connection signal="mouse_entered" from="Mouse detector" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Mouse detector" to="." method="_on_mouse_detector_mouse_exited"]

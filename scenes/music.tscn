@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cqg4hiofi10ci"]
+
+[ext_resource type="Script" uid="uid://brrvuwvlup2o2" path="res://scripts/music.gd" id="1_qnihg"]
+[ext_resource type="AudioStream" uid="uid://cotqhg7sphhoj" path="res://assets/audio/evil ass titlescreen.wav" id="2_ejojg"]
+[ext_resource type="AudioStream" uid="uid://cy6op04jjjupj" path="res://assets/audio/evil ass titlescreenloop.mp3" id="3_qnihg"]
+[ext_resource type="AudioStream" uid="uid://detk7fxqdxnla" path="res://assets/audio/cold ahh place.mp3" id="4_ejojg"]
+
+[node name="Music" type="Node2D" unique_id=1458072993]
+process_mode = 3
+script = ExtResource("1_qnihg")
+
+[node name="Menu" type="AudioStreamPlayer" parent="." unique_id=1622268614]
+stream = ExtResource("2_ejojg")
+bus = &"Music"
+
+[node name="MenuLoop" type="AudioStreamPlayer" parent="." unique_id=1809318682]
+stream = ExtResource("3_qnihg")
+volume_db = 2.0
+bus = &"Music"
+parameters/looping = true
+
+[node name="TrackOne" type="AudioStreamPlayer" parent="." unique_id=2081542158]
+stream = ExtResource("4_ejojg")
+bus = &"Music"
+parameters/looping = true
+
+[connection signal="finished" from="Menu" to="." method="_on_menu_finished"]
